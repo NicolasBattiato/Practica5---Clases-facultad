@@ -1,0 +1,51 @@
+﻿/*
+ * Creado por SharpDevelop.
+ * Usuario: nicol
+ * Fecha: 4/10/2025
+ * Hora: 17:42
+ * 
+ * Para cambiar esta plantilla use Herramientas | Opciones | Codificación | Editar Encabezados Estándar
+ */
+using System;
+
+namespace Practica_5
+{
+	/// <summary>
+	/// Description of FabricaDeComparables.
+	/// </summary>
+	public abstract class FabricaDeComparables
+	{
+		protected GeneradorDeDatosAleatorios generador = new GeneradorDeDatosAleatorios();
+		protected LectorDeDatos lector = new LectorDeDatos();
+		
+		public static IComparable crearAleatoriamente(int opcion){
+			
+			FabricaDeComparables fabrica = null;
+			
+			switch(opcion)
+			{
+				case 1: fabrica = new FabricaDeNumeros(); break;
+				case 2: fabrica = new FabricaDeAlumnos(); break;
+				case 3: fabrica = new FabricaDeProfesor(); break;
+					
+			}
+			return fabrica.crearAleatorio();
+		}
+		
+		public static IComparable crearPorTeclado(int opcion){
+			
+			FabricaDeComparables fabrica = null;
+			switch(opcion){
+					
+				case 1: fabrica = new FabricaDeNumeros(); break;
+                case 2: fabrica = new FabricaDeAlumnos(); break;
+                case 3: fabrica = new FabricaDeProfesor(); break;
+			}
+			return fabrica.crearPorTeclado();
+		}
+		public abstract IComparable crearAleatorio();
+        public abstract IComparable crearPorTeclado();
+		
+		
+	}
+}
