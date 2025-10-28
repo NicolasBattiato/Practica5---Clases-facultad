@@ -74,9 +74,18 @@ namespace Practica_5
 		
 		public void agregar(IComparable c)
 		{
-			this.numeros.Add(c); // Castear
+		    if (this.numeros.Count == 0)
+		    {
+		        this.ordenInicio.ejecutar();
+		    }
+		    this.ordenLlegaAlumno.ejecutar(c);
+		    if (this.numeros.Count == 39)
+		    {
+		        this.ordenAulaLlena.ejecutar();
+		    }
+		    this.numeros.Add(c);
 		}
-		
+				
 		public bool contiene(IComparable c)
 		{
 			foreach (IComparable numero in this.numeros){

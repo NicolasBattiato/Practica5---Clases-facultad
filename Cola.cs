@@ -75,8 +75,16 @@ namespace Practica_5
 		
 		public void agregar(IComparable c)
 		{
-			this.numeros.Add(c);
-			
+		    if (this.numeros.Count == 0)
+		    {
+		        this.ordenInicioClass.ejecutar();
+		    }
+		    this.ordenLlegaAlumno.ejecutar(c);
+		    if (this.numeros.Count == 39) // 40 elementos es cuando se agrega el elemento número 40
+		    {
+		        this.ordenAulaLlena.ejecutar();
+		    }
+		    this.numeros.Add(c);
 		}
 		
 		public bool contiene(IComparable c){
